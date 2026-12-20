@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "repository": "MarkOne-dev/folio-skills",
+  "skills": [
+    {
+      "name": "folio-project-migration",
+      "description": "Interactive Docs-as-Code migration skill for Folio IDE. Audits an external repository, asks the user which engine and structure to adopt, centralizes design in a single file, separates mixed syntax, and verifies builds.",
+      "path": "skills/folio-project-migration/SKILL.md"
+    },
+    {
+      "name": "folio-design-system",
+      "description": "Centralize document styling, typography, and layout rules into the workspace's single engine style file without mixing design code into content chapters.",
+      "path": "skills/folio-design-system/SKILL.md"
+    },
+    {
+      "name": "folio-fix-diagnostics",
+      "description": "Diagnose and fix active compiler, LSP, and broken asset path errors while preserving Folio's workspace structure.",
+      "path": "skills/folio-fix-diagnostics/SKILL.md"
+    },
+    {
+      "name": "folio-citations-bib",
+      "description": "Validate, normalize, and wire `.bib` bibliographies and in-text citations for the active document engine.",
+      "path": "skills/folio-citations-bib/SKILL.md"
+    },
+    {
+      "name": "folio-document-review",
+      "description": "Audit heading hierarchy, cross-references, clarity, and editorial consistency across a Folio document without changing design files.",
+      "path": "skills/folio-document-review/SKILL.md"
+    }
+  ]
+}
