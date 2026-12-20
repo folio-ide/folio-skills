@@ -26,6 +26,11 @@
       "name": "folio-document-review",
       "description": "Audit heading hierarchy, cross-references, clarity, and editorial consistency across a Folio document without changing design files.",
       "path": "skills/folio-document-review/SKILL.md"
+    },
+    {
+      "name": "folio-skill-adapter",
+      "description": "ALWAYS invoke this skill when adapting, auditing, or rewriting an external third-party SKILL.md so it strictly complies with Folio's AGENTS.md, .folio/config.toml, and single-file design system.",
+      "path": "skills/folio-skill-adapter/SKILL.md"
     }
   ]
 }
