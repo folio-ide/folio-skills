@@ -1,22 +1,22 @@
 ---
 name: folio-design-system
-description: Centralize document styling, typography, and layout rules into the workspace's single engine design file while keeping content chapters clean and preserving Folio theme markers.
+description: Centralize document styling, typography, and layout rules into templates/style.typ (and Style Packs) while keeping Markdown chapters clean and preserving Folio theme markers.
 ---
 
 # Folio Design System
 
-Use this skill when creating, refactoring, or auditing visual styling in a Folio workspace.
+Use this skill when creating, refactoring, or auditing visual styling in a Folio workspace (**Typst + Pandoc**).
 
-## Phase 1: Inspect Active Engine (Read-Only)
-1. Read `.folio/config.toml`, `.folio/pdf.toml`, or root project manifests to identify the active engine.
-2. Locate the workspace's **single** design/style file (see `references/engines.md` for engine-specific paths and conventions).
-3. Scan chapter/content files for leaked or duplicated layout rules.
+## Phase 1: Inspect Active Design (Read-Only)
+1. Read `.folio/config.toml` and `.folio/pdf.toml` to identify the active `preset`, `language`, and `style_template` (`templates/style.typ`).
+2. Inspect `templates/style.typ` (see `references/engines.md`).
+3. Scan `.md` chapters and `{=typst}` blocks for leaked or duplicated layout rules (`#set page`, `#set text`, `#set par`, raw HTML).
 
 ## Phase 2: Rules & Guardrails
-- **Single source of truth for design**: All page geometry, margins, typography, color palettes, headings, headers/footers, and reusable components must live in the centralized style file.
-- **Pure content chapters**: Strip duplicated page/font/layout setup from individual chapters and replace them with calls/imports from the centralized style file.
-- **Strict engine directory vs. Markdown**: Files inside the engine directory must contain pure native engine syntax only. Markdown files (`.md`) may retain light HTML/CSS for web/preview when appropriate, without polluting the engine's directory.
+- **Single source of truth for design**: All page geometry, margins, typography, color palettes, headings, headers/footers, and `#set`/`#show` rules must live in `templates/style.typ` (or the active Style Pack in `~/.folio/styles/<preset>/`).
+- **Preserve theme markers**: Keep `// folio:theme:start ... // folio:theme:end` intact for PDF Studio.
+- **Pure content chapters**: Strip duplicated `#set page` / `#set text` or raw HTML from `.md` chapters; keep only clean Markdown and minimal `{=typst}` layout blocks.
 - **Never** break relative `assets/` paths or overwrite user prose.
 
 ## Phase 3: Verify
-Run the active engine's build/check command and confirm zero errors or visual regressions.
+Recompile via Folio PDF Studio or `typst compile --root .` and confirm zero errors or visual regressions.

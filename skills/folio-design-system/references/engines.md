@@ -1,7 +1,7 @@
-# Engine Design Files Reference
+# Design File Conventions (Typst + Pandoc)
 
-- **Typst / Dual / Hybrid**: `templates/style.typ` or `typst/templates/style.typ` (keep `// folio:theme:start ... // folio:theme:end` markers intact for PDF Studio).
-- **LaTeX (Native / Dual)**: `main.tex` or `preamble.tex` / `style.sty` (in Dual mode: `latex/main.tex` or `latex/preamble.tex`).
-- **Quarto (Native / Dual)**: `_quarto.yml` (in Dual mode: `quarto/_quarto.yml`) plus optional `styles.css`.
-- **mdBook / Zola / Hugo**: theme/CSS overrides (`theme/`, `static/css/`, `sass/`).
-- **Generic / Custom Engines**: centralize layout/theme configuration in the engine's root config or style file (`<engine_id>/...` in Dual mode).
+- **Centralized style file**: `templates/style.typ` (referenced by `style_template` in `.folio/pdf.toml`).
+  - Keep `// folio:theme:start ... // folio:theme:end` markers intact for PDF Studio preset updates.
+  - Centralize `#set page(...)`, `#set text(...)`, `#set par(...)`, `#show heading: ...`, and `#show table: ...` here.
+- **Style Packs**: Reusable presets live outside the workspace in `~/.folio/styles/<preset>/` (`style.toml`, `style.typ`, `fonts/`, optional `docx/`).
+- **Content chapters**: `.md` files in `front-matter/`, `chapters/`, `back-matter/`, `annexes/` (or `content/`) must never contain `#set page`, `#set text`, or raw HTML.

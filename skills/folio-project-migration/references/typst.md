@@ -1,34 +1,32 @@
-# Typst, Dual & Hybrid Reference
+# Typst + Pandoc Reference
 
-## Directory Layouts
-- **Typst**: `.folio/config.toml`, `.folio/pdf.toml`, `templates/style.typ`, `main.typ`, `chapters/*.typ`, `assets/images/`, `outputs/`
-- **Dual**: `.folio/config.toml`, `.folio/pdf.toml`, `markdown/*.md`, `typst/templates/style.typ`, `typst/main.typ`, `typst/chapters/*.typ`, `assets/images/`, `outputs/`
-- **Hybrid**: `.folio/config.toml`, `.folio/pdf.toml`, `content/*.md`, `templates/style.typ`, `assets/images/`, `outputs/`
+## 1. Typst + Pandoc (Default — Academic Layout)
+- `.folio/config.toml`: `engine = "typst"`, `pandoc = true`, `preset = "<id>"`, `language = "es" | "en"`
+- `.folio/pdf.toml`: `preset`, `language`, `paper`, `margin`, `style_template = "templates/style.typ"`, `include_toc = true`, `show_page_numbers = true`
+- `templates/style.typ`: single source of truth for `#set page`, `#set text`, `#set par`, `#show` rules, and `// folio:theme:start ... // folio:theme:end` markers
+- `references.bib`: centralized BibTeX database
+- `front-matter/01-cover.md`
+- `chapters/10-introduction.md`, `chapters/20-*.md`, ...
+- `back-matter/90-conclusions.md`, `back-matter/99-references.md`
+- `annexes/`
+- `assets/images/`
+- `dist/` (exported PDF / `.docx` outputs)
 
-## Centralized `style.typ`
-All `#set page(...)`, `#set text(...)`, `#set par(...)`, heading rules, and `// folio:theme:start ... // folio:theme:end` markers live **only** in `templates/style.typ` (or `typst/templates/style.typ`).
+## 2. Typst + Pandoc (Simple Layout)
+- `.folio/config.toml`, `.folio/pdf.toml`, `templates/style.typ`, `references.bib`
+- `content/index.md`, `content/01-intro.md`, ...
+- `assets/images/`, `dist/`
 
-```typst
-#let project(title: "", body) = {
-  set page(paper: "a4", margin: 2.2cm, numbering: "1 / 1")
-  set text(size: 11pt, fill: rgb("#18181B"))
-  set par(leading: 0.65em, justify: false)
-  // folio:theme:start
-  // folio-theme: accent=#2563EB, heading=numbered, callout=left_bar
-  set heading(numbering: "1.1")
-  show heading: it => block(below: 0.7em)[#text(fill: rgb("#2563EB"))[#it]]
-  // folio:theme:end
-  align(center)[#text(size: 20pt, weight: "bold")[#title]]
-  v(1em)
-  body
-}
-```
+## 3. Typst Native (Pure `.typ` — Secondary)
+- `.folio/config.toml`, `.folio/pdf.toml`, `templates/style.typ`, `main.typ`, `chapters/*.typ`, `assets/images/`, `outputs/`
 
-## Manifests
-- `.folio/config.toml`: `[preview]` (`open_by_default = true`, `auto_compile = true`, `sync_scroll = true`)
-- `.folio/pdf.toml`: `files`, `paper`, `orientation`, `margin`, `page_break_between_files`, `show_page_numbers`, `include_toc`, `font_size_tenths`, `style_template`
-
-## Verification
-```bash
-typst compile main.typ outputs/main.pdf
-```
+## Conversion & Authoring Rules
+- Keep prose in standard Markdown (`#`, `**`, lists, simple tables, `$...$`, `[@key]`).
+- Use ```` ```{=typst} ... ``` ```` only when Markdown cannot express the layout (e.g., `#grid(...)`, `#figure(...)`, complex tables).
+- Never write raw HTML (`<div>`, `<table>`, `<br>`) in `.md` chapters.
+- Never place `#set page(...)` or `#set text(...)` inside `.md` chapters or `{=typst}` blocks; put all global styling in `templates/style.typ`.
+- Verify with:
+  ```bash
+  pandoc -f markdown -t typst --wrap=none chapters/10-introduction.md
+  typst compile --root . main.typ dist/output.pdf
+  ```

@@ -16,7 +16,7 @@ npx skills add MarkOne-dev/folio-skills --skill folio-project-migration -y
 
 | Skill | Purpose |
 | --- | --- |
-| `folio-project-migration` | Interactive audit & migration into Folio's engine structure (Typst, Markdown, Dual, Hybrid, LaTeX, Quarto, mdBook, Zola, Hugo) |
+| `folio-project-migration` | Interactive audit & migration into Folio's **Typst + Pandoc** structure (`Academic` or `Simple` layout, `.md` + `{=typst}`, `templates/style.typ`) |
 | `folio-design-system` | Centralize visual styling into the workspace's single design file without mixing code into chapters |
 | `folio-fix-diagnostics` | Diagnose and repair active compiler, LSP, and asset-path errors |
 | `folio-citations-bib` | Validate, normalize, and wire `.bib` bibliographies across engines |

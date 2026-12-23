@@ -4,12 +4,12 @@
   "skills": [
     {
       "name": "folio-project-migration",
-      "description": "Interactive Docs-as-Code migration skill for Folio IDE. Audits an external repository, asks the user which engine and structure to adopt, centralizes design in a single file, separates mixed syntax, and verifies builds.",
+      "description": "Interactive Docs-as-Code migration skill for Folio IDE. Audits an external repository, asks the user which layout, language, and style preset to adopt, converts content to Markdown + {=typst} via Pandoc + Typst, centralizes design in templates/style.typ, and verifies builds.",
       "path": "skills/folio-project-migration/SKILL.md"
     },
     {
       "name": "folio-design-system",
-      "description": "Centralize document styling, typography, and layout rules into the workspace's single engine style file without mixing design code into content chapters.",
+      "description": "Centralize document styling, typography, and layout rules into templates/style.typ (and Style Packs) while keeping Markdown chapters clean and preserving Folio theme markers.",
       "path": "skills/folio-design-system/SKILL.md"
     },
     {

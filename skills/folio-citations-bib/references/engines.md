@@ -1,5 +1,13 @@
-# Engine Bibliography Reference
+# Citations & Bibliography Reference (Pandoc + Typst)
 
-- **Typst**: Centralize `#bibliography("references.bib", style: "ieee")` (or chosen CSL) in `main.typ` / `templates/style.typ`; cite with `@key`.
-- **LaTeX**: Centralize `\bibliography{references}` or `\addbibresource{references.bib}` in `main.tex` / `preamble.tex`; cite with `\cite{key}` or `\autocite{key}`.
-- **Quarto / Pandoc**: Set `bibliography: references.bib` in `_quarto.yml` or document frontmatter; cite with `[@key]`.
+- **Bibliography file**: Place BibTeX entries in `references.bib` at the workspace root.
+- **In-text citations (Markdown)**: Cite keys using Pandoc syntax `[@key]` or `[@key1; @key2]`.
+- **Rendering**:
+  - In `back-matter/99-references.md` (or at the end of the document), render the bibliography via a `{=typst}` block:
+    ````markdown
+    ```{=typst}
+    #bibliography("../references.bib")
+    ```
+    ````
+  - Style rules (e.g., APA 7 CSL) are configured in `.folio/pdf.toml` / `templates/style.typ` or the active Style Pack.
+- **Pure Typst**: Declare `#bibliography("references.bib")` once in `main.typ` or `back-matter/99-references.typ`.
